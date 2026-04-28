@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: multi-model-spring-ai
+
+  ai:
+    # 🟢 Ollama (Local) — auto-config creates OllamaApi bean
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          temperature: 0.7          # default, overridable per-model
+          num-predict: 200          # correct key for Ollama (not max-tokens)
+
+    # 🔵 Google GenAI — CORRECT prefix for spring-ai-starter-model-google-genai
+    google:
+      genai:
+        api-key: ${GOOGLE_API_KEY}
+        chat:
+          model: gemini-1.5-flash # auto configuration
+          options:
+            temperature: 0.7
+            max-output-tokens: 512
+
+# 🔴 Custom model name mapping
+ai:
+  models:
+    fast:
+      name: llama3:8b
+      temperature: 0.5
+      max-tokens: 150
+    code:
+      name: codellama
+      temperature: 0.2        # lower = more deterministic for code
+      max-tokens: 400
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    try-it-out-enabled: true
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+    filter: true
+  packages-to-scan: com.projex.multi_model_spring_ai
